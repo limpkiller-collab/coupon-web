@@ -492,3 +492,5 @@ a.btn{text-decoration:none;}
 .theme-toggle{width:44px;height:44px;}
 .swatch{width:44px;height:44px;}
 .swatch-auto{width:auto;height:44px;}
+/* iPhone Safari 는 16px 보다 작은 입력칸을 누르면 화면을 확대한다 */
+.f-input,.tp-input,.rec-date{font-size:16px;}

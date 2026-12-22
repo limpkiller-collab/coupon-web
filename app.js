@@ -1270,7 +1270,13 @@ function initSharedEvents(){
     if (act === 'toggle-pass'){ togglePass(id); return; }
     if (act === 'copy'){ copyBarcode(id); return; }
     if (act === 'delete'){ deleteCoupon(id); return; }
-    if (act === 'photo'){ state.showPhoto[id] = !state.showPhoto[id]; renderView(); return; }
+    if (act === 'photo'){
+      state.showPhoto[id] = !state.showPhoto[id];
+      renderView();
+      // 사진이 다 읽힌 뒤 높이를 다시 재야 아래 카드와 겹치지 않는다 (CSP 때문에 onload 속성은 못 쓴다)
+      $all('.bc-full').forEach(function(img){ img.addEventListener('load', function(){ layoutDeck(); }); });
+      return;
+    }
     if (act === 'toggle-status'){ toggleStatus(id); return; }
     if (act === 'panel'){ togglePanel(id, t.getAttribute('data-panel')); return; }
     if (act === 'panel-close'){ state.openPanel = null; refreshOpenCard(); return; }
